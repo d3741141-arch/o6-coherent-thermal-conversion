@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tabularx,microtype,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\J}{J_{\min}}
+\newcommand{\TO}{\mathrm{TO}}
+\newcommand{\dt}{d_{\mathrm{tr}}}
+\title{Joint dimension--energy-width bounds for correlated catalytic thermal conversion}
+\author{Daegeon Kang\\{\small Project coordinator}}
+\date{6 December 2026 \quad\textit{Preprint v0.3}}
+\hypersetup{pdftitle={Joint dimension and energy-width bounds for correlated catalytic thermal conversion},pdfauthor={Daegeon Kang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the residual mutual information required to amplify coherence in a four-level system with two rationally independent local gaps. The operation uses a finite Gibbs bath and returns the full catalyst marginal exactly. For a specified neighborhood of two-qubit product-state pairs, we derive a lower bound proportional to the maximum of the inverse catalyst dimension and the inverse square of its energy width, for large budgets. A construction with two finite ladders and four Gibbs qubits attains the matching order under simultaneous dimension and width budgets and achieves exact output. The argument uses a stationary ladder state, a multiscale estimate, and rational interval checks of finite gate inequalities. The same order holds for each fixed trace-distance tolerance below approximately $0.02284688$ by a localized fidelity bound.
+\end{abstract}
+\noindent\textit{Keywords:} quantum thermodynamics; time-translation covariance; correlated catalysis; finite-resource bounds; quantum mutual information.
+\section{Introduction and relation to earlier work}
+The operational definition of thermal operations enforces energy conservation with a Gibbs environment. Coherence imposes restrictions beyond population thermomajorization \cite{brandao,modes}. Exact catalyst return allows correlations with the system, rather than requiring a product at the end. This distinction is essential: finite-dimensional asymmetry cannot be broadcast from an incoherent input \cite{lostaglio,marvian}, while correlated finite-dimensional catalysts can amplify pre-existing asymmetry under covariant operations \cite{ding}. Catalytic coherence \cite{aberg} and separate marginal return of multiple catalysts \cite{takagi} do not by themselves establish exact return of the whole finite catalyst in the thermal model considered here.
+
+Van Luijk, Werner and Wilming \cite{vanluijk} establish the necessity of correlations with the system or a dilation environment for useful exact covariant catalysis, and an approximate reference-frame result. We do not claim this necessity as new. Rubboli and Tomamichel \cite{rubboli} establish divergent resource requirements for small residual correlations, including quantitative bounds in their purified-distance convention and athermality examples. Lipka-Bartosik and Korzekwa \cite{lipka} study finite-size catalyst existence and catalytic resonance. In the correlated-catalytic thermal setting Shiraishi and Takagi \cite{st} show approximate convertibility under free-energy ordering when the target's resonant modes are contained in the input's. Their theorem allows the final correlations to be arbitrarily small but does not give the joint exact-output cost considered here. Shiraishi's related result \cite{shiraishi} concerns covariant Gibbs-preserving operations, which form a larger operation class. Our proposed contribution is not the existence of a correlation--resource tradeoff: it is a matched quantitative scaling in two physical budgets, at fixed state data and exact whole-catalyst return. The literature review is nonexhaustive. For the central pair, the squared fidelity to a local Gibbs state of excited population $q<1/2$ is $(1-p)(1-q)+pq+2\sqrt{\det(r)q(1-q)}$ for $r$, and $1/2+2\sqrt{\det(s)q(1-q)}$ for $s$. Since $p=.9$ and $\det(r)=63/1600<3/16=\det(s)$, this fidelity strictly increases in the conversion. Thus the athermality obstruction based on an increase of the order-$1/2$ Gibbs R\'enyi divergence does not directly give our lower bound for this pair. This observation does not exclude other applications of general catalytic-resource bounds.
+\section{Operational model and claims}
+Let $h=\operatorname{diag}(0,1)$, $H_S=h\otimes I+\sqrt2 I\otimes h$, $\beta=\log2$. Independently for $i=1,2$ choose
+\[
+r_i=\begin{pmatrix}1-p_i&c_i\\c_i&p_i\end{pmatrix},\qquad
+s_i=\begin{pmatrix}1-v_i&w_i\\w_i&v_i\end{pmatrix},
+\]
+where $p_i\in[.8999,.9001]$, $c_i\in[.2249,.2251]$, $v_i\in[.4999,.5001]$, $w_i\in[.2499,.2501]$; all endpoints are exact rationals. The states are positive definite. Write $\rho=r_1\otimes r_2$, $\sigma=s_1\otimes s_2$. The central pair has $(p,c,v,w)=(.9,.225,.5,.25)$ on both axes. A finite catalyst $C$ with state $\chi$ and a finite Gibbs bath $B$ with state $\gamma_B=e^{-\beta H_B}/\tr e^{-\beta H_B}$ enter initially in product with $\rho$. The allowed operation is
+\[
+[U,H_S+H_C+H_B]=0,\qquad \omega_{SC}=\tr_B U(\rho\otimes\chi\otimes\gamma_B)U^\dagger.
+\]
+Require $\omega_C=\chi$ exactly and $\dt(\eta,\sigma)=\frac12\|\eta-\sigma\|_1\le\varepsilon$, $\eta=\omega_S$. All persistent auxiliary registers are included in $C$. Set $J=I(S:C)_\omega$ (natural logs), $d_C=\dim C$, $W_C=\lambda_{\max}(H_C)-\lambda_{\min}(H_C)$, and
+\[
+\J(d,W;\varepsilon)=\inf\{J:d_C\le d,\ W_C\le W,\ \text{admissible device}
+\},\qquad \inf\emptyset=+\infty.
+\]
+No bath-return requirement or claim about bath correlations is imposed.
+\begin{theorem}[Analytic converse]
+For the exact-output family, with $\kappa=1/125$,
+\begin{equation}\label{lower}
+J\ge \max\left\{\frac{\kappa^2}{9\pi d_C},\frac{539\kappa^2}{4096\max(W_C^2,2)}\right\}.
+\end{equation}
+For $0<a\le .1$, let $K=589/50000$, $w_m=.2501$, $z=4w_m^2$, and
+\[
+ k_a=K-\varepsilon\frac{2w_m\sqrt{1+w_m^2}}{1-za^2/4}.
+\]
+If $k_a>0$, the more general converse is
+\begin{equation}\label{robust}
+J\ge\max\left\{\frac{a^2 k_a^2}{81\pi^3 d_C},
+\frac{539 a^2 k_a^2}{4096\max(W_C^2,2)}\right\}.
+\end{equation}
+This holds even for a correlated or entangled system output $\eta$. In particular the two exponents persist for each fixed $\varepsilon<K/(2w_m\sqrt{1+w_m^2})$ (approximately $.02284688066$). This threshold is sufficient for the proof, not asserted optimal.
+\end{theorem}
+\begin{proposition}[Matching constructive upper]\label{prop:upper}
+For every sufficiently large integer $L$, there is an exact-output device with $d_C=L^2$, $W_C=(1+\sqrt2)(L-1)$, $\dim B=16$ and $J\le C L^{-2}$, uniformly in the eight parameters. For every fixed error in the range of \eqref{robust}, including zero error,
+\[
+\J(d,W;\varepsilon)=\Theta(\max\{d^{-1},W^{-2}\})
+\]
+for sufficiently large simultaneous budgets. Constants can be chosen uniformly for a fixed closed error interval strictly below the threshold. No finite optimal prefactor, efficient preparation protocol or useful numerical size threshold is claimed.
+\end{proposition}
+\section{Analytic lower bound for exact output}
+Here we give the central argument without reliance on a constructive upper. Write $f(A,B)=\|\sqrt A\sqrt B\|_1$ for root fidelity. Let $G$ be the compact closure of joint system--catalyst time translations, with normalized Haar measure $\mu$. Projection onto system phases gives the uniform torus $\mathbb T^2$, since $1,\sqrt2$ are rationally independent. For a group element $g$ write $A_g$ for conjugation of $A$, with system angles $\theta_i\in[-\pi,\pi)$. Let
+\[
+F_g=f(\chi,\chi_g),\quad a_g=f(\rho,\rho_g),\quad b_g=f(\sigma,\sigma_g),\quad
+\delta_g=2-\cos\theta_1-\cos\theta_2.
+\]
+For a qubit with off-diagonal $c$, fidelity squared to its time-rotated state is $1-4|c|^2\sin^2(\theta/2)$. Product fidelity and differentiation along the straight segment in the two squared-coherence parameters give $a_g-b_g\ge\kappa\delta_g$: each parameter increases by more than $1/25$, and $-\partial_{z_i}\prod_j\sqrt{1-z_j u_j}\ge u_i\sqrt{2/3}/2$ for $z_j\le1/3$, $u_j=\sin^2(\theta_j/2)$.
+
+First assume faithful $\chi$. Define the positive likelihood operators $L_g\chi L_g=\chi_g$, $P_g\sigma P_g=\sigma_g$. Let $\Delta=\omega-\sigma\otimes\chi$. The covariance of the thermal operation on $SC$, fidelity monotonicity and the variational inequality $f(A,B)\le\frac12(\tr AQ+\tr BQ^{-1})$ for $Q>0$ imply, using $Q=P_g\otimes L_g$,
+\begin{equation}\label{fid}
+ \kappa\delta_g F_g\le\tfrac12(C_g+C_{g^{-1}}),\qquad C_g=\tr\Delta(P_g\otimes L_g).
+\end{equation}
+Indeed $\tr\chi L_g=F_g$, $\tr\sigma P_g=b_g$, and conjugating the inverse likelihood by the inverse group action gives the likelihood at $g^{-1}$. Both marginal traces of $\Delta$ vanish.
+
+For Hermitian $A,X$ write $\ell_A(X)=\tr\Delta(A\otimes X)$. Measuring the spectral resolutions produces classical mutual information at most $J$. Conditional Pinsker and weighted Cauchy--Schwarz give
+\[
+|\ell_A(X)|^2\le2\|A\|^2 J\,\tr\chi X^2.
+\]
+For completeness, condition the joint classical law on the outcome $x$; the change of the conditional expectation of $A$ is at most $\|A\|\sqrt{2D(p(A|x)\|p(A))}$. Square the weighted average with weights $x$ by Cauchy--Schwarz. The average conditional relative entropy equals classical mutual information, and the second moment of $x$ is $\tr\chi X^2$.
+Thus the Riesz vector of $\ell_A$ in the real Hilbert space of Hermitian matrices with inner product $\operatorname{Re}\tr\chi XY$ has squared norm at most $2\|A\|^2J$. The Gram kernel of likelihoods satisfies $|\operatorname{Re}\tr\chi L_gL_h|\le f(\chi_g,\chi_h)=F_{g^{-1}h}$ by trace-norm duality on the amplitudes $L_g\sqrt\chi$, $L_h\sqrt\chi$.
+Schur's test on any inversion-invariant measurable $E\subset G$ yields
+\[
+\int_E\ell_A(L_g)^2d\mu\le 2J M_E\quad (\|A\|\le1),\qquad
+M_E=\operatorname*{ess\,sup}_{g\in E}\int_E F_{g^{-1}h}d\mu(h).
+\]
+The restricted measure is not renormalized. For each target qubit the likelihood is $(I+s_g-s)/f(s,s_g)$, as follows from the positive $2\times2$ square-root formula. The two-qubit product likelihood has eight nonidentity Pauli coefficients; the identity term drops because $\tr_S\Delta=0$. If $t_i=4w_i^2 u_i\le1/3$, their squared sum is
+\[
+\frac{t_1+t_2+t_1t_2}{(1-t_1)(1-t_2)}\le \frac\delta2,
+\]
+using $6t_1t_2\le t_1+t_2$ and denominator $\ge4/9$. Applying Cauchy--Schwarz to \eqref{fid} and to each of the eight Riesz vectors gives
+\begin{equation}\label{schur}
+ \kappa^2\delta F_g^2\le8J,\qquad
+ \int_E\delta F_g^2d\mu\le 8J M_E/\kappa^2.
+\end{equation}
+For singular $\chi$, use mathematical regularizations $(1-e)\chi+eI/d_C$ and $(1-e)\omega+e\sigma\otimes I/d_C$. They preserve the required marginal relations. Fidelity continuity on compact $G$ gives the variational inequality up to a uniformly vanishing term; apply on each fixed shell bounded away from $\delta=0$, and pass to the limit before summing the shells. Entropy and root fidelity are continuous in fixed finite dimension. No regularized device is assumed physical.
+
+\paragraph{Dimension.} Let $B_F=\int_G F_g^2d\mu>0$ and $A_0=8J/\kappa^2$. Haar invariance implies $M_E\le\sqrt{\mu(E)B_F}$. On a shell $R\le|\theta|<2R$, $\delta\ge2R^2/\pi^2$ and $\mu(E)\le3R^2/(4\pi)$, so its $F^2$ mass is at most $A_0\sqrt3\pi^{3/2}\sqrt{B_F}/(4R)$. Set $R_0=\sqrt{4\pi B_F/3}$. The center has mass at most $B_F/3$ as $F\le1$. The sum of outer dyadic bounds is at most $3\pi A_0/4$. Hence $B_F\le9\pi J/\kappa^2$. On the other hand,
+\[
+B_F\ge\int_G|\tr\chi U_C(g)|^2d\mu=\sum_e p_e^2\ge d_C^{-1},
+\]
+by character orthogonality, grouping the nonnegative catalyst energy weights $p_e$. This proves the first bound in \eqref{lower}.
+
+\paragraph{Width.} For actual real time $t=1/\max(2\sqrt{\Var_\chi H_C},\sqrt2)$, the centered characteristic function gives $F_t\ge1-t^2\Var_\chi H_C/2\ge7/8$. Both system phases have absolute value at most one, so $\delta_t\ge11t^2/8$. Equation \eqref{schur} and $4\Var_\chi H_C\le W_C^2$ yield the second bound in \eqref{lower}. This uses the physical time subgroup, not an abstract independent phase with no controlled energy width.
+\section{Robust converse with output error}
+For approximate output take $\Delta=\omega-\eta\otimes\chi$ with the actual marginal $\eta$ but keep the reference $P_g$ defined from $\sigma$. The improved product fidelity difference is $a_g-b_g\ge K\delta_g$ (P200, Section 2). To see this, bound the input and target squared-coherence parameters by their common worst-case values and use $-2\frac{d}{dz}\sqrt{(1-zu_1)(1-zu_2)}\ge u_1+u_2$. The perturbation term in the variational inequality is bounded by $\varepsilon$ times the spectral diameter of $(P_g+P_{g^{-1}})/2$. Its nonscalar numerator is
+\[
+H=-a_1 X\otimes I-a_2 I\otimes X+a_1a_2 X\otimes X+tY\otimes Y,
+\quad a_i=2w_i u_i,\quad t=w_1w_2\sin\theta_1\sin\theta_2.
+\]
+Here $X,Y$ are Pauli matrices. Its eigenvalues are $\pm a_1a_2\pm\sqrt{(a_1\pm a_2)^2+t^2}$ with the signs of the parity matched. The spectral maximum and minimum belong to the same parity block since $\sqrt{(a_1+a_2)^2+t^2}+\sqrt{(a_1-a_2)^2+t^2}<2$. Thus its diameter is $2\sqrt{(a_1+a_2)^2+t^2}\le 2 w_m\delta\sqrt{1+w_m^2}$. On $|\theta_i|\le a$, $b_g\ge1-za^2/4$. This yields \eqref{fid} locally with $k_a$ in place of $\kappa$. The reference Pauli coefficient bound is unchanged.
+
+To make the dimension argument global, define $q(g)=\prod_i(1-|\theta_i|/a)_+$. It is the overlap of normalized translated indicators of a square of side $a$ on the torus and hence is a nonnegative positive-definite kernel. Use $\widehat F_g=q(g)F_g$ and the tensor-product Riesz and likelihood vectors with these indicator translates. Schur's test gives the same shell inequality for $\widehat F$, now globally since $q$ vanishes outside the local region. Therefore $\widehat B=\int\widehat F^2\le9\pi J/k_a^2$. The Fourier coefficients of $q^2$ are nonnegative, its constant coefficient is $(a/(3\pi))^2$, and the catalyst character coefficients $p_e$ are nonnegative. Consequently $\widehat B\ge a^2/(9\pi^2 d_C)$. For the width argument use the actual time $t=a/\max(2\sqrt{\Var_\chi H_C},\sqrt2)$. These give \eqref{robust}. The same fixed-shell regularization argument applies. The exact scalar and spectral-polynomial checks are supplied in P199--P201; the continuum Hilbert-space estimates are mathematical arguments rather than formal kernel proofs.
+\section{Matching construction}\label{construction}
+The full contractions and estimates are given in Sections 3--7 of the construction supplement (file \texttt{P198\_MANUSCRIPT.md}). The verification supplement details the uniform choices of constants.
+\subsection{Finite gates and exact catalyst return}
+On each axis $\nu\in\{1,\sqrt2\}$ write $q=(1+2^\nu)^{-1}$, $\tau=r\otimes\operatorname{diag}(1-q,q)$, $E=\operatorname{diag}(0,1,1,2)$. Use the raw target $s_*=(\begin{smallmatrix}.49&.27\\.27&.51\end{smallmatrix})$. Diagonalize $r=U_r\operatorname{diag}(a_r,b_r)U_r^T$, $s_*=F\operatorname{diag}(a_*,b_*)F^T$ by real rotations. Put $A=F_{10}^2$, $C=F_{11}^2$, $D=F_{10}F_{11}$, $H_0=1-p+.51-2q$ and $\alpha=\xi/(2c)$. Define
+\[
+u_1=\frac{b_*-b_r+H_0+t}{2(1-q-b_r)},\qquad
+u_2=\frac{b_*-b_r-H_0-t}{2(q-b_r)},
+\]
+where $t$ is the unique root of
+\begin{align*}
+t=\xi+(a_r-b_r)\big[&\sin^2\alpha(C-A+2Au_1-2Cu_2)\\
+&+2D\sin\alpha\cos\alpha(\sqrt{(1-u_1)(1-u_2)}-\sqrt{u_1u_2})\big].
+\end{align*}
+Let $R_{ij}(u)$ be the real two-plane rotation with cosine $\sqrt{1-u}$ and sine $\sqrt u$, and $R(\alpha)$ the usual real rotation. The gate is
+\[
+W(\xi)=(F\otimes I)R_{12}(u_1)R_{03}(u_2)(I\otimes X)\,(U_r^T R(\alpha)\otimes I).
+\]
+Symbolic algebra gives $\tr\tau Z(\xi)=-\xi$, where $Z=W^TEW-E$; $W(0)$ has raw output $s_*$ and $W_{11}=W_{22}$. The weighted first-order same-bath overlap coefficient is $\Delta\xi/2$. The rational code verifies a contraction for the implicit root over the entire parameter box and $|\xi|\le1/50000$, $\|W'\|<10$, and scalar sign margins; in particular $1.6<k=2\tr\tau Z(0)^2<1.75$. This is a finite scalar enclosure, not an extrapolation from sampled $L$.
+
+For ladder levels $j=0,\ldots,L-1$ let $N|j\rangle=j|j\rangle$ and take the ladder Hamiltonian $\nu N$. On total-energy shell $n=j+e_i$, $e=(0,1,1,2)$, use a flip of the system bit for $n\le4$ whenever the flipped label exists, the gate $W(\xi_n)$ on $5\le n\le L-1$, and identity on incomplete right shells. The profile is
+\[
+\xi_n=\operatorname{clip}\left(\frac{k}{100000+n-4}-\frac{k}{L+1-n},-10^{-8},.04\right).
+\]
+The positive clipping cap never binds, since $k/100001<1/50000$, and the lower cap also lies in the certified interval. This defines an exactly energy-conserving unitary on the ladder and two-qubit input. Let $\Phi$ be its induced ladder channel. The shell identities yield $\Phi(X)=\Lambda(X)+c_0 P_0XP_0$ with $c_0=1/200$, $\Lambda$ completely positive. Here $P_j=|j\rangle\langle j|$ and $\tr\Lambda(X)=\tr X-c_0X_{00}$. Retained up/down words give constants $u_0=.0009$, $d_0=.0016$ such that $\Lambda^j(P_0)\succeq u_0^jP_j$, $\tr P_0\Lambda^j(X)\ge d_0^j X_{jj}$. Hence $\Lambda^L$ is a strict trace contraction on positive inputs and the finite positive resolvent exists:
+\[
+G=\sum_{t\ge0}\Lambda^t(P_0),\quad T=\tr G,\quad c_0G_{00}=1,\quad \chi=G/T,\quad \Phi(\chi)=\chi.
+\]
+For any density $H$ supported on $0,\ldots,M$, set $G_H=\sum_{t\ge0}\Lambda^t(H)$. Then $(\Phi-I)G_H=P_0-H$, $(G_H)_{jj}\le200d_0^{-j}$ and $G_H\preceq C_MG$, $C_M=\sum_{j\le M}u_0^{-j}$. These are mathematical resolvent identities, not postselected physical resets.
+\subsection{Uniform estimates on the ladder}
+For any positive ladder matrix $X$, write $p_j=X_{jj}$, $g_j=p_j+p_{j+1}-2\operatorname{Re}X_{j,j+1}$. For band-two real symmetric $Q$ with row sum $c_j$ and off-diagonals $q_j,b_j$, the exact Gram-vector inequality is
+\[
+\tr XQ\ge\sum_jc_jp_j+\sum_j[-q_j-2(b_{j-1}^++b_j^+)]g_j.
+\]
+The argument uses the following two uniform estimates for arbitrary positive matrices. Sections 5.1--5.2 of the construction supplement give the contractions and remainder estimates.
+\begin{enumerate}
+\item A reflected inverse-square test $h_M$ gives
+$\Phi^\dagger h_M-h_M\succeq c(L-N)^{-4}-CL^{-4}I$.
+The right profile has drift $\ge15k/(16m)$ sufficiently far from its fixed clipped prefix and second moment $\le9k/16$. The Taylor row margin is $15/16-(3/2)(9/16)=3/32$. A shifted test $-1/[2(m+A)^2]$ and a smooth cutoff at a fixed fraction of $L$ treat the prefix and transition. At stationarity, $\tr\chi(L-N)^{-4}\le CL^{-4}$ and $\tr\chi(L-N)^{-1}\le CL^{-1}$.
+\item Let $x=100000+j-4$, $y=L+1-j$, $d=\min(x,y)$, $D_\phi=I-(S+S^\dagger)/2$ for the truncated shift, and $A_L=-\{x(N),D_\phi\}/2-M/x(N)$ with fixed $M$. For $Q=\Phi^\dagger A_L-A_L$ on good complete windows, the signed coefficients satisfy
+\begin{align*}
+q_j&\le -B-\xi/2+O_M(d^{-2}),\\
+b_j&=C_1/2+x\xi'/4+O_M(d^{-2}+x/d^3),\\
+c_j&=Mk(1/(2x^3)-1/(x^2y))\\
+&\quad+O(x/d^4+d^{-3})+O(M[x^{-2}d^{-2}+x^{-3}d^{-1}+x^{-4}]).
+\end{align*}
+Here $B$ and $C_1$ are frozen signed first-moment contributions with $-B+2C_1=\xi$ and $B(0)>0$. The negative squared gate difference in $q_j$ and the normalized overlap in $b_j$ are important. The leading edge lower is $-\xi/2-x\xi'=k[1/(2x)+1/(2y)+x/y^2]$ when both $b$ coefficients are positive; the mixed-sign case uses $B(0)>0$. Fixed strips are paid for by the prefix bound and the right inverse fourth moment. This leads to $X_L=\tr\chi D_\phi\le C(L/T+L^{-2})$.
+\end{enumerate}
+In the signed form, the possible $O(x/d^3)$ edge error is absorbed by the positive margin in the two-positive-coefficient case and by the negative $x\xi'/4$ term otherwise. Choose $M$ first for the good left rows, then choose fixed boundary strips large enough for the remainder estimates. In the reflected test choose the shift before choosing the cutoff scale. These choices are uniform over the parameter box.
+
+Use $h_n(x)=n^{-1}\sum_{l=1}^n x/(2^l+x)$ and $F_n=h_n(x(N))+(A/n)A_L$ with fixed $A>0$. Let $Q_R=\sum_{j=0}^R P_j$ project onto a fixed left strip enlarged to cover all edges touching the exceptional shells. On this strip $h_n(x)\le x/n$ and the entries of $(A/n)A_L$ are uniformly $O(1/n)$. On good edges $xh_n'(x)\le4/n$, so the signed edge margin from $(A/n)A_L$ absorbs the possible loss with one $A$ for every $n$. The signed estimates give, for all positive $X$,
+\begin{align}\label{drift}
+\tr X(\Phi^\dagger F_n-F_n)\ge&-\frac{C_0}{n}\tr(Q_R X)\\
+&-C_n\big[L^{-3}\tr X+L^{-2}\tr (L-N)^{-1}X+L\tr (L-N)^{-4}X\big].\nonumber
+\end{align}
+The decisive uniformity is that $C_0,R$ are independent of $n,L$. Choose $n$ so the prefix loss on $G_H$ is at most $1/8$ and $|F_{n,00}|\le1/8$, then choose fixed $m$ and a normalized discrete tent $H$ on $[m,3m]$ with $\tr HF_n\ge3/4$. Only after fixing $n,m$ let $L$ grow. Using $G_H\preceq C_{3m}G$, the stationary right moments and $(\Phi-I)G_H=P_0-H$, \eqref{drift} yields
+\[
+-5/8\ge F_{n,00}-\tr HF_n\ge -1/8-C'L^{-3}T,
+\qquad T\ge L^3/(2C').
+\]
+Thus $X_L=O(L^{-2})$; the lower $X_L\ge1-\cos(\pi/(L+1))$ follows from the spectrum of the truncated shift Laplacian. The argument concerns the actual source $P_0$ by positive resolvent domination, not only survival of a different central source. Neither the older large LDL certificate nor an assumed half-line escape probability is needed.
+\subsection{Physical closure}
+The discrete Hardy inequality for zero-extended Gram vectors of $\chi$ gives the sum of left and right inverse-square moments $\le24X_L$. The shift difference of a purification is bounded by $2r^2X_L$ in squared norm for shifts $|r|\le2$. Together with $\|W'\|<10$ and the shell profile, this gives
+\[
+Q=\tr[(V-W(0)\otimes I)(\tau\otimes\chi)(V-W(0)\otimes I)^\dagger]\le CX_L.
+\]
+Here $V$ is the actual unitary and $W(0)$ is only a comparison unitary. Let $R=\tau\otimes\chi$, $R'=\widetilde V R\widetilde V^\dagger$, $\widetilde V=(W(0)^T\otimes I)V$, $D=\widetilde V-I$, and $H=(-\log\tau-\lambda_{\min}(-\log\tau)I)\otimes I$. Entropy conservation and exact catalyst return give
+\[
+ I(A:C)_{R'}+D_{\rm rel}(R'_A\|\tau)=\tr H(R'-R)\le\|H\|Q,
+\]
+since $D+D^\dagger=-D^\dagger D$ and $[H,R]=0$. Local comparison does not change mutual information; tracing the first bath cannot increase it. The raw system state approaches $s_*$ in trace distance at most $\sqrt Q$. For large $L$ the population $p_{\rm raw}\in[.509,.511]$ and coherence modulus $|c_{\rm raw}|\in[.269,.271]$. A second same-gap Gibbs qubit with mixing $\lambda=(p_{\rm raw}-v)/(p_{\rm raw}-q)$ corrects population exactly. Outer-sector phases vary the coherence modulus over
+\[
+[\sqrt{1-\lambda}|c_{\rm raw}|(1-2q),\ \sqrt{1-\lambda}|c_{\rm raw}|],
+\]
+which contains $[.2499,.2501]$ by the rational margins. A common phase fixes its sign. This local thermal correction preserves the entire catalyst marginal and decreases $J$. Two independent axes give exact $\sigma$, exact whole return, four Gibbs qubits and $J\le C/L^2$. Choosing $L=\lfloor\min(\sqrt d,1+W/(1+\sqrt2))\rfloor$ satisfies both budgets simultaneously.
+\section{Scope}
+The matching bounds are uniform in the given product-state box. General correlated or entangled input and target families, different Hamiltonians and temperatures, the true critical error, and the optimal finite-budget tradeoff remain open. The constructive proof uses finite scalar certificates and analytic estimates uniform in $L$.
+\section*{Data, code and contributions}
+The source package includes the full proof supplement, symbolic algebra checks, and exact rational interval code. Codex audited the uniform proof estimates and replayed the checks. Daegeon Kang coordinated the project and requested verification and review. ChatGPT developed mathematical arguments and computational certificates and drafted the manuscript. This manuscript has not undergone independent human peer review. No formal verification is supplied.
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{brandao} F. G. S. L. Brand\~ao et al., The second laws of quantum thermodynamics, PNAS \textbf{112}, 3275 (2015), \href{https://arxiv.org/abs/1305.5278}{arXiv:1305.5278}.
+\bibitem{modes} M. Lostaglio, K. Korzekwa, D. Jennings, T. Rudolph, Quantum coherence, time-translation symmetry, and thermodynamics, Phys. Rev. X \textbf{5}, 021001 (2015), \href{https://doi.org/10.1103/PhysRevX.5.021001}{DOI}.
+\bibitem{lostaglio} M. Lostaglio, M. P. M\"uller, Coherence and asymmetry cannot be broadcast, Phys. Rev. Lett. \textbf{123}, 020403 (2019), \href{https://arxiv.org/abs/1812.08214}{arXiv:1812.08214}.
+\bibitem{marvian} I. Marvian, R. W. Spekkens, No-broadcasting theorem for quantum asymmetry and coherence and a trade-off relation for approximate broadcasting, Phys. Rev. Lett. \textbf{123}, 020404 (2019), \href{https://arxiv.org/pdf/1812.08766}{arXiv PDF}, p. 3.
+\bibitem{aberg} J. \AA berg, Catalytic coherence, Phys. Rev. Lett. \textbf{113}, 150402 (2014), \href{https://doi.org/10.1103/PhysRevLett.113.150402}{DOI}.
+\bibitem{ding} F. Ding, X. Hu, H. Fan, Amplifying asymmetry with correlating catalysts, Phys. Rev. A \textbf{103}, 022403 (2021), \href{https://arxiv.org/pdf/2007.06247v2}{arXiv PDF v2}, Secs. II, V.
+\bibitem{takagi} R. Takagi, N. Shiraishi, Correlation in catalysts enables arbitrary manipulation of quantum coherence, Phys. Rev. Lett. \textbf{128}, 240501 (2022), \href{https://arxiv.org/abs/2106.12592}{arXiv:2106.12592}.
+\bibitem{vanluijk} L. van Luijk, R. F. Werner, H. Wilming, Covariant catalysis requires correlations and good quantum reference frames degrade little, Quantum \textbf{7}, 1166 (2023), \href{https://doi.org/10.22331/q-2023-11-06-1166}{DOI}; \href{https://arxiv.org/abs/2301.09877v3}{arXiv:2301.09877v3} (abstract-level comparison).
+\bibitem{rubboli} R. Rubboli, M. Tomamichel, Fundamental limits on correlated catalytic state transformations, Phys. Rev. Lett. \textbf{129}, 120506 (2022), \href{https://arxiv.org/pdf/2111.13356v2}{arXiv PDF v2}, Theorem 2 and supplement p. 16.
+\bibitem{lipka} P. Lipka-Bartosik, K. Korzekwa, Finite-size catalysis in quantum resource theories, Phys. Rev. A \textbf{111}, 022440 (2025), \href{https://arxiv.org/pdf/2405.08914}{arXiv PDF}, especially p. 2 and finite-size bounds.
+\bibitem{st} N. Shiraishi, R. Takagi, Recovery of the second law in fully quantum thermodynamics, \href{https://arxiv.org/pdf/2510.05642v1}{arXiv:2510.05642v1} (7 Oct 2025), theorem p. 3 and Lemma S.16.
+\bibitem{shiraishi} N. Shiraishi, Quantum thermodynamics with coherence: covariant Gibbs-preserving operation is characterized by the free energy, Phys. Rev. Lett. \textbf{134}, 160402 (2025), \href{https://doi.org/10.1103/PhysRevLett.134.160402}{DOI}.
+\end{thebibliography}
+\end{document}

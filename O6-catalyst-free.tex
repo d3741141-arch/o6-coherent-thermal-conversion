@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{mathtools}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\TO}{\mathrm{TO}}
+\newcommand{\CG}{\mathrm{CGPO}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dt}{d_{\mathrm{tr}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Gib}{\gamma}
+\newcommand{\om}{\omega}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_\omega}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title{Bounds on catalyst-free coherent state conversion\vspace{1mm}\\\large A four-level benchmark for thermal operations and covariant Gibbs-preserving operations}
+\author{Daegeon Kang\\{\small Project coordinator}}
+\date{6 December 2026 \quad\textit{Preprint v0.3}}
+\hypersetup{pdftitle={Bounds on catalyst-free coherent state conversion},pdfauthor={Daegeon Kang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study single-shot conversion between an explicit pair of full-rank mixed states of a four-level system with two rationally independent energy spacings. A finite moment relaxation and a rational-interval dual certificate yield a uniform lower bound of $0.122222827$ on the minimum trace-distance error under thermal operations with arbitrary finite Gibbs baths. An explicit finite bath gives an upper bound of $0.12356143004$. Exact primal and dual witnesses place the corresponding optimum for covariant Gibbs-preserving operations between $0.12202039324944$ and $0.12202039324946$. The gap between the two optimal errors exceeds $2.0243375054\times10^{-4}$ for this benchmark. The thermal-operation lower bound uses shared-capacity constraints from row and column orthogonality of the same energy-conserving unitary. The accompanying code verifies the finite certificate and reconstructs the physical upper witnesses.
+\end{abstract}
+\noindent\textit{Keywords:} quantum thermodynamics; thermal operations; time-translation covariance; quantum coherence; trace distance; computer-assisted bounds.
+
+\section{Introduction}
+The resource theory of quantum thermodynamics specifies an operational class by allowing a system to interact with a Gibbs environment via an energy-conserving unitary. Generalized second laws and time-translation asymmetry constrain thermodynamic transformations \cite{brandao,lostaglio15}. The mode decomposition of coherence gives a useful necessary condition and bounds on coherence transfer \cite{modes}. These constraints do not in general characterize the physical class of thermal operations (TO).
+
+The distinction between TO and all Gibbs-preserving maps was demonstrated by Faist, Oppenheim and Renner \cite{faist}; such maps need not be covariant. The more closely related relaxation consists of channels that are \emph{both} Gibbs-preserving and time-translation covariant, here denoted CGPO and also called enhanced thermal operations (EnTO). Ding, Ding and Hu \cite{ding} gave an analytic qutrit counterexample to approximate equivalence of TO and EnTO, starting from a pure input. In particular, the existence of a positive state-conversion separation is already established. We do not claim priority for that separation, nor do we claim that using full-rank states alone establishes novelty. In fact, contractivity and the triangle inequality imply that a strictly positive separation of optimal conversion errors persists under sufficiently small full-rank perturbations of a known example.
+
+Our question is instead quantitative: for a specified full-rank input and specified full-rank target, with nonzero optimal error even under CGPO (as shown below), how much does relaxing TO to CGPO reduce the best approximation error? We seek reproducible numerical bounds that hold uniformly over all finite baths, rather than over a selected finite-dimensional ansatz. We also supply an actual thermal-operation witness. The key analytic step uses the fact that different coherence-transfer paths occupy the same physical rows of a common unitary. It produces linear moment inequalities through rational Young inequalities.
+
+The single-shot setting here is distinct from correlated-catalytic conversion under CGPO \cite{shiraishi} and the catalyst-free asymptotic pure-state conversion result of Yamanouchi and Shiraishi \cite{yamanouchi}, both formulated with hypotheses different from our fixed incommensurate, mixed-state example. No catalyst, additional coherence resource, work battery, or limit of many copies is included in our optimization. Shiraishi and Takagi \cite{st} establish approximate conversion with exact correlated-catalyst return under the free-energy and resonant-mode conditions; this does not concern catalyst-free optimization. Alexander \cite{alexander} gives one-shot work lower bounds for exact simulation of entire Gibbs-preserving covariant channels under TO. Our fixed-state error optimization has a different objective and does not furnish a work-cost theorem. The benchmark addresses one restricted part of the finite-resource coherent-conversion question catalogued as O6 \cite{oqp}. A general characterization remains open. The companion review manuscript addresses the distinct finite correlated-catalyst cost question and is not a premise of the present certificate.
+
+\section{Setting and result}
+Let $H=\operatorname{diag}(0,\sqrt{2},1,1+\sqrt{2})$ in the ordered basis $00,01,10,11$, in units in which the smaller local gap is one, and let $\beta=\log 2$. This is a sum of two local Hamiltonians with rationally independent positive gaps. Put
+\begin{equation}\label{states}
+ r=\begin{pmatrix}1/10&9/40\\9/40&9/10\end{pmatrix},\qquad
+ s=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix},\qquad
+ \rho=r\otimes r,\quad\sigma=s\otimes s.
+\end{equation}
+Both matrices are density operators of full rank: $\det r=63/1600$ and $\det s=3/16$ are positive, and their traces are one. No reordering of the four basis vectors is made in the computation. The unnormalized Gibbs weights are
+\begin{equation}
+ g=(1,2^{-\sqrt2},1/2,2^{-\sqrt2}/2),\qquad
+ \Gib=\operatorname{diag}(g)/\textstyle\sum_i g_i.
+\end{equation}
+For any finite-dimensional bath $B$, with an arbitrary Hermitian Hamiltonian $H_B$, let $\tau=e^{-\beta H_B}/\tr(e^{-\beta H_B})$. A TO is a channel
+\begin{equation}\label{to}
+ \Phi(X)=\tr_B\big[U(X\otimes\tau)U^\dagger\big],\qquad
+ [U,H\otimes I+I\otimes H_B]=0,\qquad U^\dagger U=UU^\dagger=I.
+\end{equation}
+CGPO is the class of completely positive trace-preserving (CPTP) channels satisfying $\Phi(\Gib)=\Gib$ and $\Phi(e^{-itH}Xe^{itH})=e^{-itH}\Phi(X)e^{itH}$ for every $t\in\R$. Equation \eqref{to} implies both conditions, hence $\TO\subseteq\CG$. We use the infimum over all finite baths; no bound on bath dimension, spectral range, or degeneracy is imposed on this infimum. The objective is
+\begin{equation}\label{objective}
+ v_{\mathcal A}(\rho,\sigma)=\inf_{\Phi\in\mathcal A}\dt(\Phi(\rho),\sigma),\qquad
+ \dt(X,Y)=\tfrac12\|X-Y\|_1,
+\end{equation}
+where $\mathcal A$ is TO or CGPO. Compactness of the finite-dimensional Choi description ensures attainment for CGPO; attainment is not assumed for TO.
+
+\begin{theorem}[Computer-assisted benchmark]\label{main}
+For the setting in \eqref{states}, the supplied physical moment certificate and the feasible channel witnesses give
+\begin{align}
+ .12202039324944 &< v_{\CG} < .12202039324946,\label{gpbracket}\\
+ .122222827 &< v_{\TO} < .12356143004.\label{tobracket}
+\end{align}
+In particular $v_{\TO}-v_{\CG}>.00020243375054$.
+\end{theorem}
+The GP and upper-witness certificates are direct feasibility certificates. The uniform lower bound in \eqref{tobracket} uses the physical necessity of the active constraints in Appendix~\ref{app:rows} and the accompanying row audit. Exact arithmetic has been checked separately from those mathematical premises. A rounded floating optimization value is never adopted as a certified bound.
+
+\begin{table}[htbp]
+\centering
+\caption{Conservative bounds on the dimensionless trace-distance objective. No bound on catalyst resources is asserted.}
+\begin{tabular}{lrr}
+\toprule
+Class & Strict lower bound & Strict upper bound\\
+\midrule
+CGPO & $0.12202039324944$ & $0.12202039324946$\\
+TO & $0.122222827$ & $0.12356143004$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact certification of the CGPO benchmark}\label{sec:gp}
+Write $i,o\in\{0,1,2,3\}$ for input and output indices. Let $\mathcal I_\delta=\{(i,o):E_o-E_i=\delta\}$. The Choi matrix of a covariant channel decomposes into nine positive semidefinite blocks $X_\delta$ on $\mathcal I_\delta$. The diagonals are transition probabilities; nonzero entries join transitions of the same energy change. Trace preservation and Gibbs preservation become
+\begin{equation}\label{tp}
+ \sum_o X_{io,io}=1,\qquad \sum_i g_i X_{io,io}=g_o.
+\end{equation}
+The energies are nondegenerate, so these diagonal constraints suffice for TP and GP in the covariant block description. The output entries obey $\eta_{oq}=\sum_{i,j}\rho_{ij}X_{io,jq}$, with cross-block entries zero. The optimization is a convex semidefinite program; however, neither a numerical optimizer nor exact optimality conditions are used to certify the bracket.
+
+\paragraph{Primal witness.} Set nonnegative rational off-diagonal Gibbs fluxes $f_{io}$ from the data file \code{p250_gp_parameters.json}. For $i>0$ they are given directly. Set $f_{ii}=0$ and for $j>0$ impose
+\begin{equation}
+ f_{0j}=\sum_o f_{jo}-\sum_{i=1}^3 f_{ij}.
+\end{equation}
+Thus incoming and outgoing fluxes agree at all four nodes, including node 0. Define $p_{oi}=f_{io}/g_i$ for $o\ne i$ and $p_{ii}=1-\sum_o f_{io}/g_i$. All entries are certified nonnegative. For each shift use the Kraus operator
+\begin{equation}
+ K_\delta=\sum_{(i,o)\in\mathcal I_\delta}\sqrt{p_{oi}}\,|o\rangle\langle i|.
+\end{equation}
+Each block has at most one transition for a given input or output; consequently this construction satisfies \eqref{tp} exactly and is covariant. With $O=\sigma-\eta$, $\tr O=0$. Rational interval $LDL^T$ elimination certifies that $O$ has one positive eigenvalue and three negative eigenvalues and that $uI-O\succ0$, where $u=.12202039324946$. Since $\dt(\eta,\sigma)=\tr O_+=\lambda_{\max}(O)$ here, this gives a feasible CGPO error strictly below $u$.
+
+\paragraph{Dual witness.} Let $z\in\R^4\setminus\{0\}$ and $u_i,v_o\in\R$ be the rational data in the same file, including the specified positive padding of $10^{-18}$ on each $u_i$. For each shift define the real symmetric matrix
+\begin{equation}
+ M_\delta=\operatorname{diag}_{(i,o)\in\mathcal I_\delta}(u_i+g_i v_o)
+       -\big[\rho_{ij}z_o z_q\big]_{(i,o),(j,q)\in\mathcal I_\delta}.
+\end{equation}
+All nine $M_\delta$ are certified positive definite by interval elimination. For any feasible (possibly complex) Choi matrix, $\sum_\delta\tr(M_\delta X_\delta)\ge0$. The real rank-one effect $Q=zz^T/(z^T z)$ then gives
+\begin{equation}
+ \dt(\eta,\sigma)\ge\tr[Q(\sigma-\eta)]
+ \ge \frac{z^T\sigma z-\sum_i u_i-\sum_o g_o v_o}{z^T z}
+ >.12202039324944.
+\end{equation}
+This argument certifies \eqref{gpbracket} without an optimizer-uniqueness assertion or a nonlinear root-existence premise. The witness coefficients were selected from prior numerical/analytic work, but only their verified feasibility matters. All interval operations are rational; the sole irrational Gibbs factor is enclosed via the power series for $\log 2$ and the exponential and integer bounds for $\sqrt2$.
+
+\section{Physical shared-capacity inequalities}\label{sec:capacity}
+Write $U=\sum_{o,i}|o\rangle\langle i|\otimes V_{oi}$, where each $V_{oi}$ acts on the same bath. Set $t_{oi}=g_i/g_o$, $D_T=T^\dagger T$, $C_T=TT^\dagger$, $\om(T)=\tr(\tau T)$ and $\ip{A}{B}=\operatorname{Re}\om(A^\dagger B)$ (the real weighted Hilbert-space inner product). Energy conservation gives $\tau V_{oi}=t_{oi}V_{oi}\tau$. For homogeneous $T$ with ratio $t_T$,
+\begin{equation}\label{kms}
+ \om(TZ)=t_T\om(ZT),\qquad
+ \om(TT^\dagger)=t_T\om(T^\dagger T).
+\end{equation}
+The effects $D_{V_{oi}}$ and $C_{V_{oi}}$ are positive contractions commuting with $\tau$ but need not commute with each other. Unitarity yields
+\begin{equation}\label{unit}
+ \sum_o V_{oi}^\dagger V_{oj}=\delta_{ij}I,\qquad
+ \sum_i V_{oi}V_{ki}^\dagger=\delta_{ok}I.
+\end{equation}
+Use $P=V_{10}$, $R=V_{20}$, $S=V_{01}$, $Q_0=V_{02}$, $A=V_{30}$, $B_0=V_{33}$, $X=V_{00}$ and $Y=V_{03}$. Put $t_S=g_1$, $t_Q=g_2$, and choose arbitrary positive real references $a,b$. These are freely chosen reference coefficients, not assumed to equal exact optimal CGPO ratios. Define
+\begin{align}
+ E_{13}&=V_{13}-aQ_0,& E_{23}&=V_{23}-bS,\\
+ p_{13}&=\norm{E_{13}}^2,&p_{23}&=\norm{E_{23}}^2,\\
+ p_{12}&=\norm{V_{12}}^2,&p_{21}&=\norm{V_{21}}^2,\\
+ H_D&=\om(D_S D_{Q_0}),&F_r&=\ip{P^\dagger Q_0}{R^\dagger S}+abH_D.
+\end{align}
+All $p$ and $H_D$ are nonnegative; $H_D\ge0$ follows from positivity of the trace of a product of positive zero-shift operators. The reference residuals are \emph{not} identified with an optimality gap.
+
+\begin{proposition}[Two simultaneous shared-capacity bounds]\label{prop:capacity}
+For every physical unitary in \eqref{to},
+\begin{align}
+ |F_r|&\le\sqrt{H_D}\left(\sqrt{p_{13}+p_{12}/t_S}+a\sqrt{p_{23}}+\sqrt{p_{21}/t_Q}\right),\label{cap1}\\
+ |F_r|&\le\sqrt{H_D}\left(b\sqrt{p_{13}}+\sqrt{p_{23}+p_{21}/t_Q}+\sqrt{p_{12}/t_S}\right).\label{cap2}
+\end{align}
+The bounds do not depend on bath dimension or require near-optimal output.
+\end{proposition}
+\begin{proof}
+Row 1--2 orthogonality in \eqref{unit} gives
+\begin{equation}
+ P R^\dagger+V_{11}V_{21}^\dagger+V_{12}V_{22}^\dagger+V_{13}V_{23}^\dagger=0.
+\end{equation}
+Multiply on the left by $Q_0^\dagger$ and on the right by $S$, take $\operatorname{Re}\om$, and expand
+\begin{equation}
+ V_{13}V_{23}^\dagger-ab Q_0 S^\dagger
+ =E_{13}V_{23}^\dagger+aQ_0E_{23}^\dagger
+ =bE_{13}S^\dagger+V_{13}E_{23}^\dagger.
+\end{equation}
+Cycling the homogeneous words using \eqref{kms} gives two exact residual decompositions:
+\begin{align}
+ -F_r={}&\ip{J_{13}}{E_{13}}+\ip{J_{23}}{E_{23}}+\ip{J_{12}}{V_{12}}+\ip{J_{21}}{V_{21}},\label{res1}\\
+ -F_r={}&\ip{K_{13}}{E_{13}}+\ip{K_{23}}{E_{23}}+\ip{J_{12}}{V_{12}}+\ip{J_{21}}{V_{21}},\label{res2}
+\end{align}
+where
+\begin{align*}
+ J_{13}&=Q_0S^\dagger V_{23},& J_{23}&=a S D_{Q_0},\\
+ K_{13}&=bQ_0 D_S,&K_{23}&=S Q_0^\dagger V_{13},\\
+ J_{12}&=Q_0S^\dagger V_{22}/t_S,&J_{21}&=S Q_0^\dagger V_{11}/t_Q.
+\end{align*}
+For example, $Q_0^\dagger V_{12}$ has ratio $1/t_S$, so moving this word past $V_{22}^\dagger S$ contributes precisely the factor $1/t_S$. The factor for $J_{21}$ follows by taking the adjoint and cycling $S^\dagger V_{21}$.
+
+The row capacities $C_{V_{23}}+C_{V_{22}}\preceq I$ and $C_{V_{13}}+C_{V_{11}}\preceq I$ imply
+\begin{align}
+ \norm{J_{13}}^2+t_S\norm{J_{12}}^2
+ &=t_S^{-1}\om\big(SD_{Q_0}S^\dagger(C_{V_{23}}+C_{V_{22}})\big)\le H_D,\label{shared1}\\
+ \norm{K_{23}}^2+t_Q\norm{J_{21}}^2
+ &=t_Q^{-1}\om\big(Q_0D_S Q_0^\dagger(C_{V_{13}}+C_{V_{11}})\big)\le H_D.\label{shared2}
+\end{align}
+The inequalities use positivity of the trace of the product of positive zero-shift operators, not commutation of the two effects. Furthermore $\norm{J_{23}}^2\le a^2H_D$ and $\norm{K_{13}}^2\le b^2H_D$ by $D_{Q_0}^2\preceq D_{Q_0}$ and $D_S^2\preceq D_S$, respectively. Equations \eqref{shared1}--\eqref{shared2} also give individual bounds for $J_{12}$ and $J_{21}$. Apply Cauchy--Schwarz to the direct sum $(J_{13},\sqrt{t_S}J_{12})$ paired with $(E_{13},V_{12}/\sqrt{t_S})$ in \eqref{res1}, then to the two remaining terms. This proves \eqref{cap1}. Pair $(K_{23},\sqrt{t_Q}J_{21})$ with $(E_{23},V_{21}/\sqrt{t_Q})$ in \eqref{res2} to prove \eqref{cap2}.
+\end{proof}
+
+The shared capacities in \eqref{shared1}--\eqref{shared2} exploit physical structure beyond channel-level covariance and Gibbs preservation: the two coefficients on one output row cannot independently use its entire available norm.
+
+\section{From operator inequalities to the uniform TO bound}\label{sec:to}
+Let $L=A^\dagger B_0$, $K=X^\dagger Y$, $M=P^\dagger V_{13}+R^\dagger V_{23}$ and $M_*=aP^\dagger Q_0+bR^\dagger S$. Column orthogonality gives $L+K+M=0$. As $P^\dagger P+R^\dagger R\preceq I$, the block row $[P^\dagger\ R^\dagger]$ is a contraction and
+\begin{equation}
+ \norm{M-M_*}^2\le p_{13}+p_{23}.
+\end{equation}
+Define
+\begin{equation}
+ R_0=a^2\om(C_PC_{Q_0})/t_Q+b^2\om(C_RC_S)/t_S-2a^2b^2H_D.
+\end{equation}
+By \eqref{kms}, $\norm{M_*}^2=R_0+2abF_r$. If $q_1,q_2,q_3$ are the three squared summands in the parenthesis in either \eqref{cap1} or \eqref{cap2}, then for arbitrary $\lambda_i>0$,
+\begin{equation}
+ \norm{M_*}^2\le R_0+ab\sum_{i=1}^3(\lambda_i H_D+q_i/\lambda_i).
+\end{equation}
+Use weighted Cauchy--Schwarz for $L=-K-(M-M_*)-M_*$, with positive weights $w_K+w_E+w_M=1$, to get the linear moment inequality
+\begin{equation}\label{tangent}
+ w_M\left(\norm{L}^2-\frac{\norm{K}^2}{w_K}-\frac{p_{13}+p_{23}}{w_E}\right)
+ \le R_0+ab\sum_{i=1}^3(\lambda_i H_D+q_i/\lambda_i).
+\end{equation}
+All terms are at most fourth-order moments of bath blocks. In the implemented certificate the references and weights are rational; the Gibbs ratios are enclosed. One active instance of \eqref{tangent} uses the first decomposition and
+\begin{align*}
+ a&=.84256142455835,\quad b=.81724123926221,\\
+ w_K&=23163/50000,\quad w_E=21127/500000,\quad w_M=1-w_K-w_E,\\
+ (\lambda_1,\lambda_2,\lambda_3)&=(25633/250000,33581/1000000,137311/1000000).
+\end{align*}
+A second, coarser active capacity row is obtained by weighted Cauchy on \eqref{res2} with the positive penalty $s_r+2s_x$, where $s_r=\alpha_{13}p_{13}+\alpha_{23}p_{23}$ and $s_x=\alpha_{12}p_{12}+\alpha_{21}p_{21}$. The fixed rationals $\alpha$ are in the certificate. Explicitly, the checked scalar constants give $|F_r|^2\le58.857H_D(s_r+2s_x)$ and hence $|F_r|\le .15 H_D+98.095s_r+196.19s_x$. With $2ab<1.3774$ and $p_{13}+p_{23}\le s_r/.06978$, weighted Cauchy yields
+\begin{equation}\label{oldrow}
+ .35\left(\norm{L}^2-\frac{\norm{K}^2}{.57}-\frac{s_r}{.08\cdot.06978}\right)
+ \le R_0+1.3774(.15 H_D+98.095s_r+196.19s_x).
+\end{equation}
+The decimal constants here denote exact rationals. No cap on the actual error and no equality between these penalties and a CGPO slack are used.
+
+\subsection{Finite moment relaxation}
+In addition to \eqref{tangent}--\eqref{oldrow}, retain linear consequences of \eqref{kms}--\eqref{unit}, real Gram positivity, support mass and complete row/column effects, and rational effect tests of the trace distance. Appendix~\ref{app:rows} describes the coordinate embedding and how to inspect the active row families. The full set of $5,280$ real coordinates, with the final coordinate equal to the physical trace-distance error, is constructed for \emph{each} admissible finite bath and complex unitary. Each coordinate has magnitude at most one. We do not assume that a feasible relaxation point is a physical channel, or that all its inactive constraints are valid; only the active rows are needed for the following certificate. In particular, no error-cap row contributes to the final certificate.
+
+\begin{lemma}[Exact residual-compensated linear certificate]\label{lem:dual}
+Suppose every physical point $x$ satisfies $Ax=b$, $Bx\le d$, $l\le x\le h$ and $|x_j|\le1$. Let $c$ select the objective. For arbitrary real equality multipliers $y$, inequality multipliers $z\le0$, and coordinate multipliers $p\ge0$, $q\le0$, define
+\begin{equation}
+ r=c-A^T y-B^Tz-p-q.
+\end{equation}
+Then $c^T x\ge y^Tb+z^Td+p^Tl+q^Th-\sum_j|r_j|$.
+\end{lemma}
+\begin{proof}
+Expand $c^Tx$ using the definition of $r$. Each inequality is multiplied by a nonpositive multiplier, and $r^Tx\ge-\|r\|_1$. Apply the signed box multipliers in the same way.
+\end{proof}
+The archived active-only certificate contains $1,014$ equality rows, $281$ inequality rows and $36$ active coordinate bounds. All multipliers are rational. For interval-enclosed coefficients, take a lower endpoint for the scalar term in Lemma~\ref{lem:dual} and subtract the sum of the endpoint maxima of the absolute residuals. The final interval calculation reports a lower value of approximately $0.12222282782892623$ with residual allowance $1.40987016713\times10^{-9}$; the exact rational comparison with $0.122222827$ is strict. The uniform margin proves the strict infimum bound, not merely a strict inequality for each finite device. The underlying floating-point linear program is only a method of proposing multipliers; its convergence or feasibility tolerance is irrelevant to the arithmetic certificate.
+
+\section{Finite physical upper witness}\label{sec:upper}
+The supplied two finite devices have the same bath energy lattice $m+\sqrt2 n$ with $0\le m,n\le12$ and a nonuniform integer degeneracy profile totaling $676$ bath dimensions per device. Because the energies are rationally independent, total-energy shells are indexed by the sums of the two integer labels. Each device contains $196$ shells. Within each shell use the given product of rational Givens rotations, parameterized by a rational $k$ as
+\begin{equation}
+ \cos\theta=\frac{1-k^2}{1+k^2},\qquad \sin\theta=\frac{2k}{1+k^2}.
+\end{equation}
+Every factor is exactly orthogonal. The code verifies that each rotation couples only existing states in one total-energy shell; unused padded slots do not couple to physical slots. Thus the full direct sum is exactly energy-preserving and unitary. The two rotation lists contain $22,197$ nonzero rotations each. This is an existence construction, not a claim of minimal bath dimension.
+
+Mix the two devices with rational weights $w_1=1791/2000$ and $w_2=209/2000$. A physically exact implementation of this mixture is obtained using the direct sum bath with branch Hamiltonians $H_B-\beta^{-1}\log(w_j)I$. Since the two branches have identical partition functions before shifting, the Gibbs probabilities of the branches are exactly $w_j$. A block diagonal unitary implements the two devices without an independent random resource. The total bath dimension is $1,352$. Rational interval arithmetic reconstructs the channel coefficients from the rotation lists; an independent trace-distance check on the resulting mixture uses the inertia of $\sigma-\eta$ and positive definiteness of $.12356143004I-(\sigma-\eta)$. This yields the strict upper bound in \eqref{tobracket}.
+
+\section{Consequences and limitations}
+\begin{corollary}[An explicit neighborhood in state space]\label{robust}
+Keep $H$ and $\beta$ fixed. If $\rho',\sigma'$ are density matrices and $\delta=\dt(\rho',\rho)+\dt(\sigma',\sigma)$, then
+\begin{equation}
+ v_{\TO}(\rho',\sigma')-v_{\CG}(\rho',\sigma')>.00020243375054-2\delta.
+\end{equation}
+In particular, the certified separation persists when $\delta\le10^{-4}$, with gap greater than $2.43375054\times10^{-6}$.
+\end{corollary}
+\begin{proof}
+For any CPTP $\Phi$, the triangle inequality and contractivity give an absolute difference of the two objective values at most $\delta$. Taking infima preserves this Lipschitz bound for each operation class. Subtract the two bounds and apply Theorem~\ref{main}.
+\end{proof}
+The corollary concerns only state perturbations at the same Hamiltonian and temperature; exact covariance changes when resonances change, so it does not imply robustness to arbitrary Hamiltonian perturbations. The feasible CGPO output in Section~\ref{sec:gp} itself lies at distance greater than $.00020243375054$ from every TO output on $\rho$, by the triangle inequality against $\sigma$. The original target $\sigma$ is not claimed exactly reachable by CGPO.
+
+The precise TO optimum remains unknown. These bounds concern the specified four-level benchmark. The verification supplement records the algebraic audit of the active row families, including homogeneous trace factors, support-localized Gram identities and local complete-effect inequalities. A separate regression reconstructs the physical moment coordinates for sample complex unitaries. The lower bound uses the physical necessity argument and the exact interval certificate.
+
+\section*{Data, code and contribution statement}
+The source package contains the exact active-row certificates, CGPO witnesses, raw finite-bath devices, row constructors and reproduction instructions. Daegeon Kang coordinated the project and requested verification and review. ChatGPT developed mathematical arguments, computational certificates and verification scripts, and drafted the manuscript. Codex audited the physical constraints and rechecked the exact certificates and physical witness construction. This manuscript has not undergone independent human peer review. No formal verification is supplied.
+
+\appendix
+\section{Physical row dictionary and verification}\label{app:rows}
+This appendix specifies the interpretation of the active rows, which are generated in the supplied source tree and stored with exact rational interval coefficients. The detailed prior audit \code{P249_PHYSICAL_PROOF_REFERENCE.md}, especially Sections 2--5, and \code{P250_PROOF.md}, Section 3--4, are part of the proof supplement. They record the constructor sites and the exact reference values. The following summary organizes the mathematical ingredients for review.
+
+\paragraph{Coordinate embedding.} Index bath blocks by $a=4o+i$. For every list of homogeneous words define real Gram entries $\operatorname{Re}\om(T_a^\dagger T_b)$. A projection $E$ commuting with $\tau$ gives the source-restricted Gram of $T_a E$. Set $E_0=\ker(D_{V_{30}})$ (the orthogonal projector onto the kernel), $E_1=I-E_0$, $p=\om(E_1)$. Since the homogeneous polar isometry maps the source support to the target support with ratio $t_{30}=1/g_3$, $0\le p\le g_3$. In general the source support of a homogeneous word of ratio $t$ has Gibbs mass at most $1/t$ and its target support at most $t$. This follows by summing the Gibbs weights across each paired energy eigenspace of the partial isometry and does not require a bath energy lattice.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{29mm}p{101mm}}
+\toprule
+Code family & Physical Gram words or coordinates\\
+\midrule
+\code{G[h]} & $V_a E_h$, grouped by energy change.\\
+\code{D[h]}, \code{C} & $D_{V_a}E_h,E_h$; total $C_{V_a},I$.\\
+\code{Wmap}, \code{Zmap} & $V_{oj}^\dagger V_{oi}E_h$ for $i<j$; $V_{oi}V_{ki}^\dagger$ for $o<k$. Reversed words are included with adjoints, using total KMS ties.\\
+\code{J}, \code{Q} & Total Gram of $D_{V_a},C_{V_a},I$; augmented by Hermitian parts of $V_a^\dagger V_b$ and $V_aV_b^\dagger$ within a homogeneous group.\\
+\code{Lidx} & $V_a V_b$ grouped by the two individual shifts.\\
+Auxiliary slacks & $\sqrt{I-D_{V_a}}V_b$ and $V_b\sqrt{I-C_{V_a}}$, from differences of Gram matrices.\\
+Joint-support blocks & For output pairs $(1,3),(2,3),(1,2)$ use $F=\ker(D_{V_{o0}}+D_{V_{k0}})$ and complement in $E_0$ or $I$ as appropriate; the corresponding restricted $G,D,W$ words.\\
+Mass and error & Gibbs masses of these projections and final coordinate $\dt(\Phi(\rho),\sigma)$.\\
+\bottomrule
+\end{tabular}
+\caption{Coordinate types. The deterministic constructor in the source audit fixes the ordering, structural zeros, and duplicate ties. All underlying words are contractions.}
+\end{table}
+For joint support, $\om(F)\ge 1-g_o-g_k$ follows from rank subadditivity in each bath energy eigenspace, using $\om(\operatorname{supp}D_{V_{o0}})\le g_o$. No unrelated kernel projections are assumed to commute. All Gram coordinates have absolute value at most one by the weighted Cauchy inequality and contractivity of their words. Diagonals and masses are nonnegative. This also justifies the box used for residual compensation on every coordinate, not only those with nonzero multipliers.
+
+\paragraph{Equalities.} Column and row completeness in \eqref{unit} give sums of first and second effect moments; split moments add by trace linearity. The norms and mixed terms of $W$ and $Z$ follow from \eqref{kms}; for example $\norm{V_{oj}^\dagger V_{oi}}^2=\om(C_{V_{oi}}C_{V_{oj}})/t_{oi}$. Apply KMS to the \emph{total} rather than an individual split Gram when transporting adjoints. Cross-row relations follow from $\sum_j V_{oi}^\dagger V_{oj}V_{kj}^\dagger V_{ki}=\delta_{ok}D_{V_{oi}}$. Cross-column relations follow from the analogous column completeness. Joint Gram marginal ties and fourth-moment transport follow by expanding the homogeneous identity $\om((TT^\dagger)^2)=t_T\om((T^\dagger T)^2)$ for real linear combinations of a fixed shift. For mixed Hermitian word products the exact cyclic factor is obtained by expanding the real halves and moving the homogeneous rightmost block across the weighted trace. These give the families of all $1,014$ active equalities, with each individual row mapped to its source line by \code{active_eq.tsv}.
+
+\paragraph{Inequality families.} The active ordinary Gram cuts are $-v^T Gv\le0$ for rational test vectors. Total positive zero-shift effect products have nonnegative weighted trace. For equal-shift blocks, the norm of $D_{V_a}-c^2D_{V_b}$ is at most $(1+c)\norm{V_a-cV_b}$ for $c\ge0$, by expanding the difference and using contractions and the KMS adjoint-norm relation; the target effect version acquires the corresponding factor $t_a$ on the squared bound. Hermitian projection of a zero-shift word is a contraction in the real weighted norm. The spectral-support row uses $2zx-x^2\le z^2$ on the support of a positive operator and the homogeneous support-mass bound. The paired residual rows are expansions of squared norms of $N^\dagger N-M^\dagger M\pm(N-M)^\dagger(N-M)$ with $\|M\|_{\rm op}\le1$ and $\|N\|_{\rm op}\le6/5$ (the specific block column and rational coefficient caps are in the constructor). Consequently the squared norms are bounded by $4\norm{N-M}^2$ or $(144/25)\norm{N-M}^2$; these are the active paired rows.
+
+For local input or output effects forming a complete positive family, use Grams of $V_a\sqrt{F_i}$ or $\sqrt{E_j}V_a$. Output local Gram marginals acquire the homogeneous KMS factor; the same applies to the reversed marginals constructed from $V_{ok}V_aV_{lj}$ with the indicated $\sqrt{t_{lj}}$ factor. The local fidelity and complete-effect cuts are rational two-vector Cauchy inequalities. The local polygon cut uses $vv^T\succeq\operatorname{diag}(q)$, where $q_j=-u_j<0$ for $j\ne d$ and $q_d=v_d^2/(1+\sum_{j\ne d}v_j^2/u_j)$; Schur complementation proves the bound. For the joint input/output effect cells use the Gram of $\sqrt{E_j}V_a\sqrt{F_i}$, and scalar weights $x_{ij},y_{ij}>0$, $x_{ij}y_{ij}\ge1$. Summing their two-vector inequalities gives the joint-pair cuts. For the anchor cut, the weighted self-adjoint map $T_a(Z)=C_{V_a}Z-ZD_{V_a}$ has spectrum in $[-1,1]$ and $T_a(V_a)=0$. Hence $|\ip{V_b}{T_a(V_b)}|\le\norm{V_b-v V_a}^2$. The active effect rows use rational orthogonal projectors $R$, checked idempotent and symmetric, and $\tr[R(\sigma-\eta)]\le\dt(\eta,\sigma)$. The remaining active Young and capacity rows use fixed rational references as in Section~\ref{sec:to} (not GP-root assumptions). See \code{active_le.tsv} and the final certificate row indices for the correspondence.
+
+\paragraph{How the audit is separated from arithmetic.} The source export reconstructs the active P249 rows, replacing the two formerly GP-dependent expressions with unconditional rational-reference inequalities; the P250 verifier adds the unconditional tangent and checks inherited rows. Some historical constructors generate additional conditional rows and import a GP-root checker. These are not used in the final lower certificate, and their execution during row reconstruction is not a physical assumption. The final active coefficient lists, multipliers, row dictionary, and source locations are available for inspection. The source replay in this version reconstructed the P249 JSON byte-for-byte. It is a reproducibility check, not an independent derivation of every constructor. Readers should verify every active row against the physical definitions above and in the full audit supplement before accepting Theorem~\ref{main}. No claim is made that the row set is minimal.
+
+\begin{thebibliography}{99}
+\bibitem{brandao} F. G. S. L. Brand\~ao, M. Horodecki, N. H. Y. Ng, J. Oppenheim, and S. Wehner, The second laws of quantum thermodynamics, \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{112}, 3275--3279 (2015). \href{https://arxiv.org/abs/1305.5278}{arXiv:1305.5278v4}.
+\bibitem{lostaglio15} M. Lostaglio, D. Jennings, and T. Rudolph, Description of quantum coherence in thermodynamic processes requires constraints beyond free energy, \emph{Nat. Commun.} \textbf{6}, 6383 (2015). \href{https://doi.org/10.1038/ncomms7383}{doi:10.1038/ncomms7383}; \href{https://arxiv.org/abs/1405.2188}{arXiv:1405.2188v3}.
+\bibitem{modes} M. Lostaglio, K. Korzekwa, D. Jennings, and T. Rudolph, Quantum coherence, time-translation symmetry, and thermodynamics, \emph{Phys. Rev. X} \textbf{5}, 021001 (2015). \href{https://doi.org/10.1103/PhysRevX.5.021001}{doi:10.1103/PhysRevX.5.021001}; \href{https://arxiv.org/abs/1410.4572}{arXiv:1410.4572v2}.
+\bibitem{faist} P. Faist, J. Oppenheim, and R. Renner, Gibbs-preserving maps outperform thermal operations in the quantum regime, \emph{New J. Phys.} \textbf{17}, 043003 (2015). \href{https://doi.org/10.1088/1367-2630/17/4/043003}{doi:10.1088/1367-2630/17/4/043003}; \href{https://arxiv.org/abs/1406.3618}{arXiv:1406.3618v2}.
+\bibitem{ding} Y. Ding, F. Ding, and X. Hu, Exploring the gap between thermal operations and enhanced thermal operations, \emph{Phys. Rev. A} \textbf{103}, 052214 (2021). \href{https://doi.org/10.1103/PhysRevA.103.052214}{doi:10.1103/PhysRevA.103.052214}; \href{https://arxiv.org/abs/2101.05690}{arXiv:2101.05690v2}.
+\bibitem{shiraishi} N. Shiraishi, Quantum thermodynamics with coherence: Covariant Gibbs-preserving operation is characterized by the free energy, \emph{Phys. Rev. Lett.} \textbf{134}, 160402 (2025). \href{https://doi.org/10.1103/PhysRevLett.134.160402}{doi:10.1103/PhysRevLett.134.160402}; \href{https://arxiv.org/abs/2406.06234}{arXiv:2406.06234v2} (PDF revision dated April 2026).
+\bibitem{yamanouchi} T. Yamanouchi and N. Shiraishi, Optimal asymptotic pure-state conversion under thermal operations, preprint, \href{https://arxiv.org/abs/2611.08974}{arXiv:2611.08974v1} (6 November 2026).
+\bibitem{st} N. Shiraishi, R. Takagi, Recovery of the second law in fully quantum thermodynamics, preprint, \href{https://arxiv.org/pdf/2510.05642v1}{arXiv:2510.05642v1} (2025), main theorem p. 3.
+\bibitem{alexander} R. Alexander, Gibbs-preserving covariant maps requiring large amounts of free energy, preprint, \href{https://arxiv.org/abs/2612.02405}{arXiv:2612.02405} (submitted 1 December 2026).
+\bibitem{oqp} Open Quantum Problems, O6: Finite-resource coherent thermal conversion, \url{https://openquantumproblems.com/p/O6} (accessed 6 December 2026; catalogue entry, not a primary research paper).
+\end{thebibliography}
+\end{document}
