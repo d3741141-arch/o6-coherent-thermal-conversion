@@ -1,0 +1,10 @@
+Python 3.12.14, SymPy 1.14.0, Darwin arm64
+
+$ python3 check_programmed_dilation.py
+rank 1 recurrent dimension 2 fixed observable dimension 2; det(I-L_01)= 146/125
+rank 2 recurrent dimension 4 fixed observable dimension 2; det(I-L_01)= 2114/3125
+PASS 40 exact cross-sector programming identities (incl. nonzero diagonal X); 50 covariance matrix-unit checks; pure and rank-2 rotating supports
+
+$ python3 check_scope_examples.py
+PASS: faithful qutrit example; strict majorization, equal energies, generators 2 and 1, trace-distance witness 1/12.
+PASS: Z2-only counterexample and failure of continuous covariance, all 16 matrix units checked.
