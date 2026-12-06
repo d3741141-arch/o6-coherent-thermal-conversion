@@ -13,4 +13,8 @@ Two preprints and their reproduction package for restricted cases of Open Quantu
 
 For the catalytic model the correlation cost is of order the maximum of inverse catalyst dimension and inverse squared energy width, at large simultaneous budgets. The stated order holds at exact output and at fixed small nonzero trace-distance tolerance. For the catalyst-free pair, the gap between the TO and CGPO optimal errors is greater than 0.00020243375054. The general finite-resource problem and the exact TO optimum for this pair remain open.
 
-Daegeon Kang coordinated the project and requested verification and review. ChatGPT developed mathematical arguments and computational certificates, implemented checks, and drafted the manuscripts. Codex audited the proofs and replayed the checks. These manuscripts have not undergone independent human peer review. No formal verification is supplied.
+Version 0.4 clarifies the AI contributions in both preprints. The mathematical results and reproduction package are the same as in version 0.3.
+
+## Contributions
+
+Daegeon Kang coordinated the project and requested verification and review. ChatGPT developed the mathematical arguments, computational certificates and original verification scripts, and drafted both manuscripts. Codex audited the uniform estimates in the catalytic proof and reran its checks. For the catalyst-free paper, Codex audited the physical constraints, reproduced the exact certificate checks and finite-bath witnesses, and implemented additional numerical regression tests for the physical constraints. Codex also revised both manuscripts. These manuscripts have not undergone independent human peer review. No formal verification is supplied.
